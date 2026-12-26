@@ -10,6 +10,7 @@ import {
   toMarkdown,
   type VariableValues,
 } from './lib/assemble'
+import Assistant from './components/Assistant'
 import {
   applyTheme,
   getFavorites,
@@ -727,6 +728,8 @@ export default function App() {
       <footer className="border-t border-stone-200 py-6 text-center text-xs text-stone-500 dark:border-stone-800 dark:text-stone-400">
         PromptForge · 提示词锻造炉 — MIT 开源，模板在 templates/ 目录，欢迎贡献
       </footer>
+
+      <Assistant templates={templates} onOpenTemplate={openTemplate} />
 
       {toast && (
         <div
