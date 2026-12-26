@@ -1,0 +1,12 @@
+node_modules
+dist
+.DS_Store
+*.local
+.env
+.env.*
+!.env.example
+PromptForge-离线演示.html
+preview.png
+*.tsbuildinfo
+
+项目文件清单.md

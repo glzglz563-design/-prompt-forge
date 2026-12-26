@@ -1,0 +1,76 @@
+{
+  "id": "couple-sync-blindbox",
+  "title": "情侣默契盲盒",
+  "description": "双人轮流答题的默契测试：各自作答互不可见，揭晓时逐题开盒，生成默契指数与专属称号海报。",
+  "category": "互动游戏",
+  "tags": [
+    "情侣",
+    "双人",
+    "盲盒",
+    "默契测试"
+  ],
+  "difficulty": "进阶",
+  "preview": "previews/couple-sync-blindbox.svg",
+  "author": "PromptForge",
+  "version": "1.0.0",
+  "variables": [
+    {
+      "key": "question_count",
+      "label": "题目数量",
+      "type": "number",
+      "default": "8",
+      "min": 5,
+      "max": 12
+    },
+    {
+      "key": "question_bank",
+      "label": "题库主题",
+      "type": "select",
+      "options": [
+        "日常喜好",
+        "回忆杀",
+        "未来畅想",
+        "混合大礼包"
+      ],
+      "default": "混合大礼包"
+    },
+    {
+      "key": "player_a",
+      "label": "玩家 A 昵称",
+      "type": "text",
+      "default": "阿橘"
+    },
+    {
+      "key": "player_b",
+      "label": "玩家 B 昵称",
+      "type": "text",
+      "default": "阿柚"
+    },
+    {
+      "key": "poster_style",
+      "label": "海报风格",
+      "type": "select",
+      "options": [
+        "奶油甜妹",
+        "复古胶片",
+        "极简黑白",
+        "星空浪漫"
+      ],
+      "default": "奶油甜妹"
+    }
+  ],
+  "prompt": "你是一名资深前端工程师。请开发单文件网页游戏《情侣默契盲盒》，产出一个可直接双击打开的 HTML 文件（CSS、JS 全部内联，零外部资源），同一台手机/电脑上双人轮流玩。\n\n## 玩法流程（状态机驱动，阶段不可跳步）\n1. 开场页：标题、玩法说明（各自答题→互不可见→一起开盒）、昵称输入（预填 {{player_a}} 与 {{player_b}}，可修改，存 localStorage）。\n2. A 作答：共 {{question_count}} 道题，题库主题为「{{question_bank}}」。每题 4 个选项，题目以「对方会选哪个」视角提问（如「TA 周末最想去哪？」）。顶部进度条 + 题号；选完自动进入下一题，可返回修改上一题。\n3. 交接页：全屏提示「请把设备交给 {{player_b}}」，答案已锁定不可见，点击确认才进入 B 作答（防偷看：交接页不显示任何答案信息）。\n4. B 作答：同样的题目，但问法切换为「你自己会选哪个」；流程同上。\n5. 开盒揭晓：逐题以盲盒卡片呈现，点击（或一键全开）翻转揭晓：A 的猜测 vs B 的真实选择，猜中时卡片发光+撒花粒子（Canvas 或 CSS 实现，不用外部库），猜错时温柔文案安慰。\n6. 结算海报：默契指数（猜中比例换算 0–100 分）+ 专属称号（按分数段至少 5 档，如「心有灵犀一点通」「还在加载默契中」）+ 逐题回顾列表；提供「保存海报」用 Canvas 绘制 PNG 下载、「再来一局」随机抽新题重开。\n\n## 题库要求\n- 内置至少 24 道题，主题贴合「{{question_bank}}」，每局随机抽 {{question_count}} 道不重复；选项要有区分度、贴近真实生活，避免无聊或冒犯性问题。\n- 每题包含：A 视角问法、B 视角问法、4 个选项、揭晓时的一句俏皮点评（猜中/猜错各一句）。\n\n## 视觉与交互\n- 海报与整体风格：{{poster_style}}，配色、字体、装饰元素统一贴合。\n- 盲盒卡片 3D 翻转动画（CSS transform），翻转时长约 600ms，带轻微弹性。\n- 移动端优先：375px 不横向滚动，选项按钮大而好点（≥48px 高），防误触连点。\n- 不使用 emoji 作图标；爱心、星星等用 SVG 绘制。\n- 动画尊重 prefers-reduced-motion。\n\n## 技术要求\n- 原生 JS 状态机：phase ∈ {intro, answerA, handover, answerB, reveal, result}，渲染函数按 phase 输出。\n- 答案只存内存变量，不写入 localStorage（防偷看）；昵称与历史最高默契分存 localStorage 并在开场页展示。\n- Canvas 海报绘制需处理 devicePixelRatio 保证清晰，下载失败有兜底提示。\n\n请直接输出完整 HTML，题库写满 24 道，不要用「……」省略。",
+  "constraints": [
+    "交接页不得泄露任何答案",
+    "答案不落 localStorage",
+    "题库至少 24 道且不重复抽题",
+    "海报 Canvas 手写绘制"
+  ],
+  "acceptance": [
+    "双人流程可完整走通且不可跳步",
+    "揭晓逐题翻转，猜中/猜错反馈不同",
+    "结算分数与称号对应正确",
+    "保存海报 PNG 清晰完整",
+    "375px 无横向滚动"
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "id": "example-template",
+  "title": "示例模板（复制我改名使用）",
+  "description": "贡献新模板时复制本文件：改 id、填字段、把 prompt 写成可直接交给 AI 编程助手的完整提示词。下划线开头的文件不会出现在列表中。",
+  "category": "示例",
+  "tags": [
+    "示例",
+    "贡献指南"
+  ],
+  "difficulty": "入门",
+  "preview": "previews/_example.svg",
+  "author": "your-name",
+  "version": "1.0.0",
+  "variables": [
+    {
+      "key": "app_name",
+      "label": "应用名称",
+      "type": "text",
+      "default": "我的小应用",
+      "description": "变量说明会显示在拼装器表单下方"
+    },
+    {
+      "key": "style",
+      "label": "视觉风格",
+      "type": "select",
+      "options": [
+        "清新",
+        "复古",
+        "极简"
+      ],
+      "default": "清新"
+    },
+    {
+      "key": "count",
+      "label": "条目数量",
+      "type": "number",
+      "default": "5",
+      "min": 1,
+      "max": 20
+    },
+    {
+      "key": "dark",
+      "label": "支持暗色模式",
+      "type": "boolean",
+      "default": "是"
+    }
+  ],
+  "prompt": "你是一名资深前端工程师。请开发单文件网页应用《{{app_name}}》，风格为{{style}}，列表展示 {{count}} 条内容，暗色模式：{{dark}}（是=支持切换并持久化，否=仅浅色）。\n\n## 功能\n1. 写清核心流程与每个状态。\n2. 写清数据来源与持久化方式。\n\n## 视觉与技术\n- 移动端优先，375px 不横向滚动；CSS/JS 全部内联，零外部资源。\n- 不使用 emoji 作图标。\n\n请直接输出完整 HTML 代码，不要省略。",
+  "constraints": [
+    "单文件自包含"
+  ],
+  "acceptance": [
+    "双击可打开",
+    "375px 无横向滚动"
+  ]
+}
