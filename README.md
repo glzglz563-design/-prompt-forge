@@ -32,9 +32,7 @@ pnpm preview              # 预览构建产物
 
 ## 部署到 GitHub Pages
 
-仓库已带 `.github/workflows/pages.yml`：推送到 `main` 后自动构建并发布。首次使用需在仓库 Settings → Pages 中把 Source 设为 **GitHub Actions**。
-
-`vite.config.ts` 中 `base: './'` 使用相对路径，部署到任意子路径都可直接打开。
+本站通过 GitHub Pages 从 `main` 分支的 `/docs` 目录发布（Settings → Pages → Deploy from a branch → main / docs）。更新站点时先 `pnpm build`，把构建产物同步到 `docs/` 后一起提交推送，Pages 会自动更新。`vite.config.ts` 中 `base: './'` 使用相对路径，部署到任意子路径都可直接打开。
 
 ## 模板格式
 
