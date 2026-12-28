@@ -35,6 +35,20 @@ const TEMPLATE_KEYWORDS: Record<string, string[]> = {
   'lucky-wheel': ['转盘', '抽奖', '幸运', '奖品', '年会', '聚会抽奖', '摇奖'],
   'birthday-card': ['生日贺卡', '贺卡', '祝福', '蜡烛', '蛋糕', '许愿', '寿星', '生日快乐'],
   'particle-christmas-tree': ['圣诞树', '圣诞节', '圣诞', '粒子树', '下雪', '雪花', '烟花', '礼物盒', '节日'],
+  'new-year-fireworks': [
+    '跨年',
+    '跨年祝福',
+    '新年祝福',
+    '新年快乐',
+    '元旦',
+    '除夕',
+    '烟花',
+    '倒计时',
+    '零点',
+    '送给ta',
+    '藏在代码里的浪漫',
+    '2027',
+  ],
 }
 
 export function recommendTemplates(
